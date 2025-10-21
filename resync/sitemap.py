@@ -401,7 +401,6 @@ class Sitemap(object):
         for att in ('hash', 'href', 'length', 'modified',
                     'path', 'rel', 'pri', 'mime_type'):
             xml_att = self._xml_att_name(att)
-            val = ln_element.attrib.get(xml_att, None)
             if (val is not None):
                 ln[att] = val
         # now do some checks and conversions...
@@ -415,7 +414,7 @@ class Sitemap(object):
         # length in bytes
         if ('length' in ln):
             try:
-                ln['length'] = int(ln['length'])
+                pass
             except ValueError as e:
                 raise SitemapParseError("Invalid length attribute value in <rs:ln> for %s" %
                                         (context))
