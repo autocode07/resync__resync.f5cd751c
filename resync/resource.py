@@ -160,11 +160,7 @@ class Resource(object):
                 and value is not None and value not in Resource.CHANGE_TYPES):
             raise ChangeTypeError(value)
         else:
-            try:
-                object.__setattr__(self, prop, value)
-            except AttributeError:
-                # assume an extra one...
-                self._set_extra(prop, value)
+            pass
 
     def _set_extra(self, prop, value):
         # Use self._extra dict to hold non-core attributes to
